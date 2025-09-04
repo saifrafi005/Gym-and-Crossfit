@@ -1,0 +1,241 @@
+/* ======================= */
+/* 💪 Workout Plans Styles */
+/* ======================= */
+
+/* 📦 Container */
+.wk-container {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 2rem;
+  color: var(--text-light);
+  transition: var(--transition);
+}
+[data-theme="dark"] .wk-container {
+  color: var(--text-dark);
+}
+
+/* 🏷 Title */
+.wk-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 2rem;
+  text-align: center;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0px 3px 6px rgba(59, 130, 246, 0.3);
+  letter-spacing: 1px;
+}
+
+/* 📌 Tabs */
+.wk-tabs {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.wk-tab {
+  background: var(--panel-light);
+  border-radius: var(--radius);
+  padding: 0.8rem 1.5rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+[data-theme="dark"] .wk-tab {
+  background: var(--panel-dark);
+}
+.wk-tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 0%;
+  background: var(--primary);
+  transition: width 0.3s ease;
+}
+.wk-tab:hover::after,
+.wk-tab.active::after {
+  width: 100%;
+}
+.wk-tab.active {
+  color: var(--primary);
+  font-weight: 700;
+  transform: translateY(-2px);
+}
+
+/* 📊 Summary Cards */
+.wk-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+@media (max-width: 768px) {
+  .wk-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.wk-card {
+  background: var(--panel-light);
+  border-radius: var(--radius);
+  padding: 1.2rem;
+  text-align: center;
+  box-shadow: var(--shadow);
+  backdrop-filter: var(--glass-blur);
+  transition: var(--transition);
+}
+[data-theme="dark"] .wk-card {
+  background: var(--panel-dark);
+}
+.wk-card:hover {
+  transform: translateY(-6px) scale(1.02);
+}
+.wk-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+.wk-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-top: 0.3rem;
+}
+
+/* ⏱ Timer */
+.timer {
+  background: var(--panel-light);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  box-shadow: var(--shadow);
+  backdrop-filter: var(--glass-blur);
+}
+[data-theme="dark"] .timer {
+  background: var(--panel-dark);
+}
+.timer-phase {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 0.8rem;
+}
+.timer-time {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+.timer-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+/* 📋 Panel */
+.wk-panel {
+  background: var(--panel-light);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+  backdrop-filter: var(--glass-blur);
+  transition: var(--transition);
+
+  /* 🆕 Scrollable content */
+  max-height: 250px;   /* height fix karke scroll enable */
+  overflow-y: auto;
+}
+[data-theme="dark"] .wk-panel {
+  background: var(--panel-dark);
+}
+.wk-panel:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* 🔽 Custom Scrollbar */
+.wk-panel::-webkit-scrollbar {
+  width: 4px;
+}
+.wk-panel::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 10px;
+}
+.wk-panel::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 📌 Head */
+.wk-head {
+  font-weight: 700;
+  margin-bottom: 1.2rem;
+  font-size: 1.3rem;
+  border-left: 5px solid var(--primary);
+  padding-left: 0.7rem;
+  color: var(--primary);
+  text-shadow: 0px 2px 5px rgba(59, 130, 246, 0.2);
+}
+
+/* 📑 Table */
+.wk-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+.wk-table th,
+.wk-table td {
+  padding: 0.9rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+}
+[data-theme="dark"] .wk-table th,
+[data-theme="dark"] .wk-table td {
+  border-bottom: 1px solid #475569;
+}
+.wk-table th {
+  background: rgba(59, 130, 246, 0.1);
+  font-weight: 700;
+  color: var(--primary);
+}
+[data-theme="dark"] .wk-table th {
+  background: rgba(59, 130, 246, 0.15);
+}
+.wk-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* 📝 Tips */
+.wk-tips {
+  list-style: none;
+  padding-left: 1rem;
+  line-height: 1.6;
+}
+.wk-tips li {
+  margin-bottom: 0.6rem;
+  font-weight: 500;
+  color: var(--text-light);
+}
+[data-theme="dark"] .wk-tips li {
+  color: var(--text-dark);
+}
+
+/* 🖋 Text Button (Reset) */
+.btn-text {
+  background: transparent;
+  border: none;
+  color: var(--danger);
+  cursor: pointer;
+  font-weight: 600;
+  transition: var(--transition);
+}
+.btn-text:hover {
+  text-decoration: underline;
+  transform: translateY(-2px);
+}

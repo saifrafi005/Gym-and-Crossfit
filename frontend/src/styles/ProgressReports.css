@@ -1,0 +1,229 @@
+/* 🎨 Root Variables inherit from Setting.css */
+:root {
+  --primary: var(--accent, #3b82f6);
+  --secondary: #6366f1;
+  --danger: #ef4444;
+  --success: #22c55e;
+  --warning: #f59e0b;
+
+  --panel-light: rgba(255, 255, 255, 0.65);
+  --panel-dark: rgba(30, 41, 59, 0.7);
+  --text-light: #1e293b;
+  --text-dark: #f8fafc;
+
+  --radius: 1rem;
+  --shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  --transition: all 0.3s ease-in-out;
+  --glass-blur: blur(14px);
+}
+
+/* 🌐 Container */
+.pr-container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 2rem;
+  transition: var(--transition);
+  color: var(--text-light);
+}
+[data-theme="dark"] .pr-container {
+  color: var(--text-dark);
+}
+
+/* 🏷 Title */
+.pr-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 2rem;
+  text-align: center;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0px 3px 6px rgba(59, 130, 246, 0.3);
+}
+
+/* 📌 Tabs */
+.pr-tabs {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.pr-tab {
+  background: var(--panel-light);
+  border-radius: var(--radius);
+  padding: 0.8rem 1.5rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+[data-theme="dark"] .pr-tab {
+  background: var(--panel-dark);
+}
+.pr-tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 0%;
+  background: var(--primary);
+  transition: width 0.3s ease;
+}
+.pr-tab:hover::after,
+.pr-tab.active::after {
+  width: 100%;
+}
+.pr-tab.active {
+  color: var(--primary);
+  font-weight: 700;
+  transform: translateY(-2px);
+}
+
+/* 🔲 Grid */
+.pr-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.8rem;
+}
+@media (max-width: 768px) {
+  .pr-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 📋 Panels */
+.pr-panel {
+  background: var(--panel-light);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  backdrop-filter: var(--glass-blur);
+  transition: var(--transition);
+}
+[data-theme="dark"] .pr-panel {
+  background: var(--panel-dark);
+}
+.pr-panel:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* 📌 Panel Head */
+.pr-head {
+  font-weight: 700;
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+  border-left: 5px solid var(--primary);
+  padding-left: 0.7rem;
+  color: var(--primary);
+}
+
+/* 📊 Cards (Weekly Summary) */
+.pr-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
+  gap: 1rem;
+}
+.pr-card {
+  background: rgba(255,255,255,0.8);
+  border-radius: var(--radius);
+  padding: 1rem;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+[data-theme="dark"] .pr-card {
+  background: rgba(15,23,42,0.85);
+}
+.pr-card:hover {
+  transform: translateY(-5px);
+}
+.pr-label {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+  color: var(--secondary);
+}
+.pr-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+/* 📝 Forms */
+.pr-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+.pr-form label {
+  font-weight: 600;
+}
+.pr-form input {
+  padding: 0.8rem 1rem;
+  border-radius: 0.8rem;
+  border: 1px solid #d1d5db;
+  transition: var(--transition);
+  font-size: 1rem;
+}
+.pr-form input:focus {
+  border-color: var(--primary);
+  outline: none;
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.4);
+}
+[data-theme="dark"] .pr-form input {
+  background: rgba(15,23,42,0.85);
+  border: 1px solid #475569;
+  color: var(--text-dark);
+}
+
+/* 🏅 Achievements */
+.pr-badges {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.pr-badge {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(255,255,255,0.8);
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+[data-theme="dark"] .pr-badge {
+  background: rgba(15,23,42,0.85);
+}
+.pr-badge:hover {
+  transform: translateX(6px);
+}
+.pr-badge-icon {
+  font-size: 2rem;
+}
+.pr-badge-title {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.pr-badge-desc {
+  font-size: 0.9rem;
+  color: gray;
+}
+.pr-empty {
+  text-align: center;
+  padding: 1.5rem;
+  font-style: italic;
+  color: gray;
+}
+
+/* 📈 Charts */
+.pr-chart {
+  height: 260px;
+}
+
+/* 🔘 Buttons inherit from Setting.css */

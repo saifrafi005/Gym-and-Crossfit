@@ -1,0 +1,333 @@
+/* 🎨 Root Variables */
+:root {
+  --bg-light: #f9fafb;
+  --bg-dark: #0f172a;
+  --panel-light: rgba(255, 255, 255, 0.65);
+  --panel-dark: rgba(30, 41, 59, 0.7);
+  --text-light: #1e293b;
+  --text-dark: #f8fafc;
+  --primary: var(--accent, #3b82f6);
+  --secondary: #6366f1;
+  --danger: #ef4444;
+  --radius: 1rem;
+  --shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  --transition: all 0.3s ease-in-out;
+  --glass-blur: blur(14px);
+
+  /* Custom button colors */
+  --hydration: #3b82f6; /* blue */
+  --hydration-hover: #c0c0c0;
+  --cheat: #f59e0b; /* amber/orange */
+  --cheat-hover: #fcd34d;
+  --fooddb: #10b981; /* emerald */
+  --fooddb-hover: #34d399;
+  --progress-7d: #6366f1; /* indigo */
+  --progress-30d: #8b5cf6; /* violet */
+  --generator: #2563eb; /* blue-600 */
+  --generator-hover: #1d4ed8;
+}
+
+/* === Global Styles === */
+.diet-wrap {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 2rem;
+  font-family: 'Segoe UI', sans-serif;
+  color: var(--text-light);
+  transition: var(--transition);
+}
+[data-theme="dark"] .diet-wrap {
+  color: var(--text-dark);
+}
+
+/* === Title === */
+.diet-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 2rem;
+  text-align: center;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 1px;
+  text-shadow: 0px 3px 6px rgba(59, 130, 246, 0.3);
+  animation: fadeInDown 0.6s ease;
+}
+
+/* === Cards Row === */
+.diet-row {
+  display: flex;
+  gap: 1.2rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+.diet-card {
+  flex: 1;
+  min-width: 200px;
+  background: var(--panel-light);
+  backdrop-filter: var(--glass-blur);
+  border-radius: var(--radius);
+  padding: 1.2rem;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+[data-theme="dark"] .diet-card {
+  background: var(--panel-dark);
+}
+.diet-card:hover {
+  transform: translateY(-5px) scale(1.02);
+}
+
+.diet-label {
+  font-size: 0.9rem;
+  color: var(--primary);
+}
+.diet-value {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-top: 5px;
+}
+
+/* === Panels === */
+.diet-panel {
+  background: var(--panel-light);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 1.8rem;
+  box-shadow: var(--shadow);
+  backdrop-filter: var(--glass-blur);
+  animation: fadeInUp 0.5s ease;
+  transition: var(--transition);
+}
+[data-theme="dark"] .diet-panel {
+  background: var(--panel-dark);
+}
+.diet-panel:hover {
+  transform: translateY(-6px) scale(1.02);
+}
+
+.diet-head {
+  font-weight: 700;
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+  border-left: 5px solid var(--primary);
+  padding-left: 0.7rem;
+  color: var(--primary);
+  text-shadow: 0px 2px 5px rgba(59, 130, 246, 0.2);
+}
+
+/* === Buttons === */
+button.btn {
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--radius);
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  color: #000000;
+}
+
+/* Hydration */
+.btn-hydration {
+  background: var(--hydration);
+}
+.btn-hydration:hover {
+  background: var(--hydration-hover);
+  color: #b01111;
+}
+
+/* Cheat Day */
+.btn-cheat {
+  background: var(--cheat);
+}
+.btn-cheat:hover {
+  background: var(--cheat-hover);
+  color: #000;
+}
+
+/* Food Database */
+.btn-fooddb {
+  background: var(--fooddb);
+}
+.btn-fooddb:hover {
+  background: var(--fooddb-hover);
+}
+
+/* Calories Progress */
+.btn-7d {
+  background: var(--progress-7d);
+}
+.btn-7d:hover {
+  filter: brightness(1.2);
+}
+.btn-30d {
+  background: var(--progress-30d);
+}
+.btn-30d:hover {
+  filter: brightness(1.2);
+}
+
+/* Generator */
+.btn-generator {
+  background: var(--generator);
+  font-size: 1.05rem;
+}
+.btn-generator:hover {
+  background: var(--generator-hover);
+}
+
+.btn-active {
+  background: var(--primary) !important;
+  color: #fff !important;
+}
+
+/* === Inputs === */
+input, select {
+  padding: 0.8rem 1rem;
+  border-radius: 0.8rem;
+  border: 1px solid #d1d5db;
+  font-size: 0.9rem;
+  outline: none;
+  transition: var(--transition);
+}
+input:focus, select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(59,130,246,0.25);
+}
+[data-theme="dark"] input,
+[data-theme="dark"] select {
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid #475569;
+  color: var(--text-dark);
+}
+
+/* === Food DB === */
+.diet-search input {
+  width: 100%;
+}
+.diet-food-list {
+  margin-top: 12px;
+  max-height: 240px;
+  overflow-y: auto;
+}
+.diet-food {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border-radius: 0.7rem;
+  margin-bottom: 0.6rem;
+  transition: var(--transition);
+  background: rgba(255,255,255,0.7);
+}
+[data-theme="dark"] .diet-food {
+  background: rgba(30,41,59,0.6);
+}
+.diet-food:hover {
+  transform: translateX(5px);
+}
+.diet-food-name {
+  font-weight: 500;
+}
+.muted {
+  opacity: 0.7;
+  font-size: 0.85rem;
+}
+
+/* === Meals === */
+.diet-meal {
+  margin-bottom: 20px;
+}
+.diet-meal-title {
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--secondary);
+}
+.diet-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.diet-table th, .diet-table td {
+  padding: 0.6rem;
+  text-align: center;
+  font-size: 0.9rem;
+  border: 1px solid #eee;
+}
+.diet-table th {
+  background: rgba(59,130,246,0.1);
+}
+
+/* === Totals === */
+.diet-totals {
+  padding: 10px;
+  border-radius: 10px;
+  background: #f1f8e9;
+  display: flex;
+  gap: 20px;
+  font-weight: 600;
+  justify-content: space-around;
+}
+[data-theme="dark"] .diet-totals {
+  background: rgba(15,23,42,0.6);
+}
+
+/* === Charts === */
+.chart-wrap {
+  margin: 20px 0;
+}
+
+/* === Generator === */
+.gen-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+}
+.gen-actions {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.gen-result {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 12px;
+  background: rgba(59,130,246,0.08);
+  animation: fadeIn 0.4s ease;
+}
+.gen-meal {
+  margin: 10px 0;
+}
+.gen-meal-title {
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: var(--primary);
+}
+
+/* === Animations === */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+  .diet-row {
+    flex-direction: column;
+  }
+  .diet-totals {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+}
